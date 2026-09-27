@@ -39,7 +39,6 @@ import androidx.test.runner.AndroidJUnit4;
 
 import com.android.imsserviceentitlement.entitlement.EntitlementConfiguration;
 import com.android.imsserviceentitlement.entitlement.EntitlementResult;
-import com.android.imsserviceentitlement.fcm.FcmTokenStore;
 import com.android.imsserviceentitlement.ts43.Ts43VowifiStatus;
 import com.android.imsserviceentitlement.utils.TelephonyUtils;
 import com.android.libraries.entitlement.ServiceEntitlement;
@@ -84,7 +83,6 @@ public class ImsEntitlementApiTest {
     private static final int RESPONSE_FORBIDDEN = 403;
     private static final String DEACTIVATE_IMS_ON_403_KEY =
             "imsserviceentitlement.deactivate_ims_on_403_bool";
-    private static final String FCM_TOKEN = "FCM_TOKEN";
     private static final String KEY_DEFAULT_SERVICE_ENTITLEMENT_STATUS_BOOL =
             "imsserviceentitlement.default_service_entitlement_status_bool";
     private static final String IGNORE_ECS_ERRORS_KEY =
@@ -198,7 +196,6 @@ public class ImsEntitlementApiTest {
         setImsProvisioningBool(true);
         setDefaultStatus(false);
         setIgnoreEcsErrors(false);
-        FcmTokenStore.setToken(mContext, SUB_ID, FCM_TOKEN);
         mEntitlementConfiguration.reset();
     }
 
@@ -664,7 +661,6 @@ public class ImsEntitlementApiTest {
             requestBuilder.setAuthenticationToken(token);
         }
         requestBuilder.setEntitlementVersion(String.valueOf(ENTITLEMENT_VERSION_TWO) + ".0");
-        requestBuilder.setNotificationToken(FcmTokenStore.getToken(mContext, SUB_ID));
         requestBuilder.setAcceptContentType(ServiceEntitlementRequest.ACCEPT_CONTENT_TYPE_XML);
         return requestBuilder.build();
     }
