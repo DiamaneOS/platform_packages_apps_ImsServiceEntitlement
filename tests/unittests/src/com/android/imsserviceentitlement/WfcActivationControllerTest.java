@@ -99,6 +99,7 @@ public class WfcActivationControllerTest {
 
     @Before
     public void setUp() throws Exception {
+        when(mMockActivationApi.isResultCurrent(any())).thenReturn(true);
         mContext = spy(ApplicationProvider.getApplicationContext());
 
         mUiHandlerThread = new HandlerThread("MockUiThread");
@@ -201,7 +202,7 @@ public class WfcActivationControllerTest {
     @Test
     public void finishFlow_isFinishing_showGeneralWaitingUi() {
         InOrder mOrderVerifier = inOrder(mMockActivationUi);
-        when(mMockActivationApi.checkEntitlementStatus()).thenReturn(null);
+        when(mMockActivationApi.checkEntitlementStatus(any())).thenReturn(null);
         buildActivity(ActivityConstants.LAUNCH_APP_ACTIVATE);
 
         mWfcActivationController.finishFlow();
@@ -244,7 +245,7 @@ public class WfcActivationControllerTest {
 
     @Test
     public void finishFlow_startForUpdate_showGeneralWaitingUi() {
-        when(mMockActivationApi.checkEntitlementStatus())
+        when(mMockActivationApi.checkEntitlementStatus(any()))
                 .thenReturn(
                         EntitlementResult.builder(false)
                                 .setVowifiStatus(
@@ -272,7 +273,7 @@ public class WfcActivationControllerTest {
         mWfcActivationController.finishFlow();
         //mTestLooperManager.execute(mTestLooperManager.next());
 
-        verify(mMockActivationApi, never()).checkEntitlementStatus();
+        verify(mMockActivationApi, never()).checkEntitlementStatus(any());
         verify(mMockActivationUi).setResultAndFinish(eq(Activity.RESULT_OK));
         verify(mMockActivationUi, never()).showActivationUi(
                                                    R.string.activate_title,
@@ -303,7 +304,7 @@ public class WfcActivationControllerTest {
     public void finish_entitlementResultWfcEntitled_writeLoggerAppResultSuccessful() {
         when(mMockTelephonyManager.getSimCarrierId()).thenReturn(CARRIER_ID);
         when(mMockTelephonyManager.getSimSpecificCarrierId()).thenReturn(CARRIER_ID);
-        when(mMockActivationApi.checkEntitlementStatus())
+        when(mMockActivationApi.checkEntitlementStatus(any()))
                 .thenReturn(
                         EntitlementResult.builder(false)
                                 .setVowifiStatus(
@@ -338,7 +339,7 @@ public class WfcActivationControllerTest {
                                         .setProvStatus(ProvStatus.PROVISIONED)
                                         .build())
                         .build();
-        when(mMockActivationApi.checkEntitlementStatus()).thenReturn(entitlementResult);
+        when(mMockActivationApi.checkEntitlementStatus(any())).thenReturn(entitlementResult);
         buildActivity(ActivityConstants.LAUNCH_APP_ACTIVATE);
 
         mWfcActivationController.evaluateEntitlementStatus();
@@ -360,7 +361,7 @@ public class WfcActivationControllerTest {
                         .setEmergencyAddressWebUrl(EMERGENCY_ADDRESS_WEB_URL)
                         .setEmergencyAddressWebData(EMERGENCY_ADDRESS_WEB_DATA)
                         .build();
-        when(mMockActivationApi.checkEntitlementStatus()).thenReturn(entitlementResult);
+        when(mMockActivationApi.checkEntitlementStatus(any())).thenReturn(entitlementResult);
         buildActivity(ActivityConstants.LAUNCH_APP_ACTIVATE);
 
         mWfcActivationController.evaluateEntitlementStatus();
@@ -382,7 +383,7 @@ public class WfcActivationControllerTest {
                                         .build())
                         .setTermsAndConditionsWebUrl(EMERGENCY_ADDRESS_WEB_URL)
                         .build();
-        when(mMockActivationApi.checkEntitlementStatus()).thenReturn(entitlementResult);
+        when(mMockActivationApi.checkEntitlementStatus(any())).thenReturn(entitlementResult);
         buildActivity(ActivityConstants.LAUNCH_APP_ACTIVATE);
 
         mWfcActivationController.evaluateEntitlementStatus();
@@ -400,7 +401,7 @@ public class WfcActivationControllerTest {
                                         .setEntitlementStatus(EntitlementStatus.INCOMPATIBLE)
                                         .build())
                         .build();
-        when(mMockActivationApi.checkEntitlementStatus()).thenReturn(entitlementResult);
+        when(mMockActivationApi.checkEntitlementStatus(any())).thenReturn(entitlementResult);
         buildActivity(ActivityConstants.LAUNCH_APP_ACTIVATE);
 
         mWfcActivationController.evaluateEntitlementStatus();
@@ -420,7 +421,7 @@ public class WfcActivationControllerTest {
                                         .setAddrStatus(AddrStatus.IN_PROGRESS)
                                         .build())
                         .build();
-        when(mMockActivationApi.checkEntitlementStatus()).thenReturn(entitlementResult);
+        when(mMockActivationApi.checkEntitlementStatus(any())).thenReturn(entitlementResult);
         buildActivity(ActivityConstants.LAUNCH_APP_ACTIVATE);
 
         mWfcActivationController.evaluateEntitlementStatus();
@@ -441,7 +442,7 @@ public class WfcActivationControllerTest {
                                         .setProvStatus(ProvStatus.PROVISIONED)
                                         .build())
                         .build();
-        when(mMockActivationApi.checkEntitlementStatus()).thenReturn(entitlementResult);
+        when(mMockActivationApi.checkEntitlementStatus(any())).thenReturn(entitlementResult);
         buildActivity(ActivityConstants.LAUNCH_APP_ACTIVATE);
 
         mWfcActivationController.reevaluateEntitlementStatus();
@@ -461,7 +462,7 @@ public class WfcActivationControllerTest {
                                         .setAddrStatus(AddrStatus.IN_PROGRESS)
                                         .build())
                         .build();
-        when(mMockActivationApi.checkEntitlementStatus()).thenReturn(entitlementResult);
+        when(mMockActivationApi.checkEntitlementStatus(any())).thenReturn(entitlementResult);
         buildActivity(ActivityConstants.LAUNCH_APP_ACTIVATE);
 
         mWfcActivationController.reevaluateEntitlementStatus();
@@ -482,7 +483,7 @@ public class WfcActivationControllerTest {
                                         .setProvStatus(ProvStatus.PROVISIONED)
                                         .build())
                         .build();
-        when(mMockActivationApi.checkEntitlementStatus()).thenReturn(entitlementResult);
+        when(mMockActivationApi.checkEntitlementStatus(any())).thenReturn(entitlementResult);
         buildActivity(ActivityConstants.LAUNCH_APP_UPDATE);
 
         mWfcActivationController.reevaluateEntitlementStatus();
@@ -502,7 +503,7 @@ public class WfcActivationControllerTest {
                                         .setAddrStatus(AddrStatus.NOT_AVAILABLE)
                                         .build())
                         .build();
-        when(mMockActivationApi.checkEntitlementStatus()).thenReturn(entitlementResult);
+        when(mMockActivationApi.checkEntitlementStatus(any())).thenReturn(entitlementResult);
         buildActivity(ActivityConstants.LAUNCH_APP_UPDATE);
 
         mWfcActivationController.reevaluateEntitlementStatus();
@@ -522,7 +523,7 @@ public class WfcActivationControllerTest {
                                         .setAddrStatus(AddrStatus.IN_PROGRESS)
                                         .build())
                         .build();
-        when(mMockActivationApi.checkEntitlementStatus()).thenReturn(entitlementResult);
+        when(mMockActivationApi.checkEntitlementStatus(any())).thenReturn(entitlementResult);
         buildActivity(ActivityConstants.LAUNCH_APP_UPDATE);
 
         mWfcActivationController.reevaluateEntitlementStatus();
@@ -533,7 +534,7 @@ public class WfcActivationControllerTest {
 
     @Test
     public void handleEntitlementStatusForUpdate_serviceEntitled_showWebview() {
-        when(mMockActivationApi.checkEntitlementStatus())
+        when(mMockActivationApi.checkEntitlementStatus(any()))
                 .thenReturn(
                         EntitlementResult.builder(false)
                                 .setVowifiStatus(
@@ -557,7 +558,7 @@ public class WfcActivationControllerTest {
 
     @Test
     public void handleEntitlementStatusForShowTc_serviceEntitled_showWebview() {
-        when(mMockActivationApi.checkEntitlementStatus())
+        when(mMockActivationApi.checkEntitlementStatus(any()))
                 .thenReturn(
                         EntitlementResult.builder(false)
                                 .setVowifiStatus(
@@ -580,7 +581,7 @@ public class WfcActivationControllerTest {
     @Test
     public void handleEntitlementStatusForUpdate_skipWfcActivationsAndNonEmptyWebUrl_showWebview() {
         setIsSkipWfcActivation(true);
-        when(mMockActivationApi.checkEntitlementStatus())
+        when(mMockActivationApi.checkEntitlementStatus(any()))
                 .thenReturn(
                         EntitlementResult.builder(false)
                                 .setVowifiStatus(Ts43VowifiStatus.builder().build())
@@ -599,7 +600,7 @@ public class WfcActivationControllerTest {
     @Test
     public void handleEntitlementStatusForShowTc_skipWfcActivationsAndNonEmptyTcUrl_showWebview() {
         setIsSkipWfcActivation(true);
-        when(mMockActivationApi.checkEntitlementStatus())
+        when(mMockActivationApi.checkEntitlementStatus(any()))
                 .thenReturn(
                         EntitlementResult.builder(false)
                                 .setVowifiStatus(Ts43VowifiStatus.builder().build())
@@ -616,7 +617,7 @@ public class WfcActivationControllerTest {
     @Test
     public void handleEntitlementStatusForUpdate_emptyWebUrl_showGenericErrorUi() {
         setIsSkipWfcActivation(true);
-        when(mMockActivationApi.checkEntitlementStatus())
+        when(mMockActivationApi.checkEntitlementStatus(any()))
                 .thenReturn(
                         EntitlementResult.builder(false)
                                 .setVowifiStatus(Ts43VowifiStatus.builder().build())
@@ -632,7 +633,7 @@ public class WfcActivationControllerTest {
     @Test
     public void handleEntitlementStatusForShowTc_emptyTcUrl_showGenericErrorUi() {
         setIsSkipWfcActivation(true);
-        when(mMockActivationApi.checkEntitlementStatus())
+        when(mMockActivationApi.checkEntitlementStatus(any()))
                 .thenReturn(
                         EntitlementResult.builder(false)
                                 .setVowifiStatus(Ts43VowifiStatus.builder().build())
@@ -647,7 +648,7 @@ public class WfcActivationControllerTest {
 
     @Test
     public void handleEntitlementStatusForUpdate_showTc_showWebview() {
-        when(mMockActivationApi.checkEntitlementStatus())
+        when(mMockActivationApi.checkEntitlementStatus(any()))
                 .thenReturn(
                         EntitlementResult.builder(false)
                                 .setVowifiStatus(
@@ -676,7 +677,7 @@ public class WfcActivationControllerTest {
                                         .setEntitlementStatus(EntitlementStatus.INCOMPATIBLE)
                                         .build())
                         .build();
-        when(mMockActivationApi.checkEntitlementStatus()).thenReturn(entitlementResult);
+        when(mMockActivationApi.checkEntitlementStatus(any())).thenReturn(entitlementResult);
         buildActivity(ActivityConstants.LAUNCH_APP_UPDATE);
 
         mWfcActivationController.evaluateEntitlementStatus();
@@ -694,7 +695,7 @@ public class WfcActivationControllerTest {
                                         .setEntitlementStatus(EntitlementStatus.DISABLED)
                                         .build())
                         .build();
-        when(mMockActivationApi.checkEntitlementStatus()).thenReturn(entitlementResult);
+        when(mMockActivationApi.checkEntitlementStatus(any())).thenReturn(entitlementResult);
         buildActivity(ActivityConstants.LAUNCH_APP_UPDATE);
 
         mWfcActivationController.evaluateEntitlementStatus();
@@ -716,6 +717,32 @@ public class WfcActivationControllerTest {
                         mMockImsUtils,
                         mMockMetricsLogger,
                         mUiHandler);
+    }
+
+    @Test public void finishedControllerCannotConsumeQueuedApproval() {
+        EntitlementResult result = EntitlementResult.builder(false).setVowifiStatus(
+                Ts43VowifiStatus.builder().setEntitlementStatus(EntitlementStatus.ENABLED)
+                        .setTcStatus(TcStatus.AVAILABLE).setAddrStatus(AddrStatus.AVAILABLE)
+                        .setProvStatus(ProvStatus.PROVISIONED).build()).build();
+        when(mMockActivationApi.checkEntitlementStatus(any())).thenReturn(result);
+        buildActivity(ActivityConstants.LAUNCH_APP_ACTIVATE);
+        mWfcActivationController.evaluateEntitlementStatus();
+        mWfcActivationController.finish();
+        mTestLooperManager.execute(mTestLooperManager.next());
+        verify(mMockActivationUi, never()).setResultAndFinish(Activity.RESULT_OK);
+    }
+
+    @Test public void cacheReplacementBeforeUiDeliveryCannotApplyApproval() {
+        EntitlementResult result = EntitlementResult.builder(false).setVowifiStatus(
+                Ts43VowifiStatus.builder().setEntitlementStatus(EntitlementStatus.ENABLED)
+                        .setTcStatus(TcStatus.AVAILABLE).setAddrStatus(AddrStatus.AVAILABLE)
+                        .setProvStatus(ProvStatus.PROVISIONED).build()).build();
+        when(mMockActivationApi.checkEntitlementStatus(any())).thenReturn(result);
+        buildActivity(ActivityConstants.LAUNCH_APP_ACTIVATE);
+        mWfcActivationController.evaluateEntitlementStatus();
+        when(mMockActivationApi.isResultCurrent(result)).thenReturn(false);
+        mTestLooperManager.execute(mTestLooperManager.next());
+        verify(mMockActivationUi, never()).setResultAndFinish(Activity.RESULT_OK);
     }
 
     private void setNetworkConnected(boolean isConnected) {
